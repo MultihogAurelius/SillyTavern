@@ -1,0 +1,21 @@
+{
+    "name": "SillyTavern + Multihog D&D Framework",
+    "user": "ubuntu",
+    "install": "if [ -f ./.cursor/install.sh ]; then bash ./.cursor/install.sh; elif [ -f repos/SillyTavern/.cursor/install.sh ]; then bash repos/SillyTavern/.cursor/install.sh; else echo 'install.sh not found' >&2; exit 1; fi",
+    "repositoryDependencies": [
+        "github.com/MultihogAurelius/SillyTavern-MultihogDnDFramework"
+    ],
+    "terminals": [
+        {
+            "name": "SillyTavern server",
+            "command": "if [ -f server.js ]; then node server.js; else cd repos/SillyTavern && node server.js; fi",
+            "description": "SillyTavern web server on http://127.0.0.1:8000 (loads the Multihog D&D Framework extension)."
+        }
+    ],
+    "ports": [
+        {
+            "name": "SillyTavern",
+            "port": 8000
+        }
+    ]
+}
